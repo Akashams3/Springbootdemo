@@ -9,6 +9,7 @@ public class UserEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
+    @Column(name = "userName",unique = false,nullable = false)
     private String userName;
     private String email;
     private String password;

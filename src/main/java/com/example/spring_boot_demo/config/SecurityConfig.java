@@ -33,7 +33,8 @@ public class SecurityConfig {
                 .sessionManagement(sess->sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         ;
         return http.build();
-    }@Bean
+    }
+    @Bean
     public UserDetailsService userDetailsService(PasswordEncoder passwordEncoder){
 //        UserDetails user= User.withUsername("Alice").password(passwordEncoder.encode("alice123")).roles("USER").build();
 //        UserDetails admin=User.withUsername("Bob").password(passwordEncoder.encode("admin123")).roles("ADMIN").build();

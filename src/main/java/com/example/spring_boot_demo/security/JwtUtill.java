@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
-import javax.crypto.SecretKey;
+//import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 @Component
@@ -32,7 +32,15 @@ public class JwtUtill {
                 )
                 .compact();
     }
-//    public void validateToken(String token,UserDetails userDetails){
-//        extr
-//    }
+    public boolean validateToken(String token,UserDetails userDetails){
+        return extractUserName(token).equals(userDetails.getUsername());
+    }
+    public String extractUserName(String token){
+        return Jwts.parser()
+                .verifyWith(Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8)))
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
+    }
 }
